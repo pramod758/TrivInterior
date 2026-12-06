@@ -156,11 +156,13 @@ input:focus, select:focus, textarea:focus { border-color: var(--olive); box-shad
 .progress-walker::after { position: absolute; top: 38px; left: 50%; width: 1px; height: 10px; transform: translateX(-50%); background: var(--olive); content: ""; }
 .walker-icon { display: block; width: 28px; height: 42px; overflow: visible; }
 .walker-head { fill: currentColor; }
+.walker-face { fill: none; stroke: var(--white); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
 .walker-body, .walker-limb { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
-.walker-limb { transform-box: view-box; animation: walker-swing .42s ease-in-out infinite alternate; }
+.walker-limb { transform-box: view-box; animation: walker-swing-back .6s ease-in-out infinite; }
 .walker-arm { transform-origin: 16px 13px; }
 .walker-leg { transform-origin: 16px 22px; }
-.walker-arm-back, .walker-leg-back { animation-delay: -.21s; }
+.walker-arm-back, .walker-leg-front { animation-name: walker-swing-forward; }
+.walker-arm-front, .walker-leg-back { animation-name: walker-swing-back; }
 .progress-steps { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
 .progress-step { position: relative; display: grid; justify-items: center; gap: 9px; min-width: 0; text-align: center; }
 .progress-step::before { position: absolute; top: 13px; right: calc(50% + 13px); left: calc(-50% + 13px); height: 1px; background: var(--line); content: ""; }
@@ -172,10 +174,39 @@ input:focus, select:focus, textarea:focus { border-color: var(--olive); box-shad
 .progress-label { max-width: 100%; color: var(--muted); font-size: 9px; line-height: 1.35; overflow-wrap: anywhere; }
 .progress-step.is-current .progress-label { color: var(--ink); font-weight: 600; }
 .progress-hint { display: none; margin: 6px 0 0; color: var(--muted); font-size: 9px; }
+.completion-note { display: flex; align-items: center; gap: 12px; margin: 15px 0 0; padding: 14px; border: 1px solid #d5dacd; background: #f0f2ec; animation: completion-arrive .55s ease-out both; }
+.completion-icon { flex: 0 0 auto; font-size: 24px; animation: celebration-pop .8s cubic-bezier(.2, .8, .2, 1.2) both; }
+.completion-note .eyebrow { margin-bottom: 4px; }
+.completion-message { margin: 0; color: var(--ink); font-size: 11px; line-height: 1.5; }
+.progress-walker.is-celebrating { animation: walker-celebrate .75s ease-in-out 2; }
+.progress-walker.is-celebrating .walker-arm-front { transform: rotate(-125deg); animation: none; }
+.progress-walker.is-celebrating .walker-arm-back { transform: rotate(125deg); animation: none; }
+.progress-walker.is-celebrating .walker-leg-front { transform: rotate(-18deg); animation: none; }
+.progress-walker.is-celebrating .walker-leg-back { transform: rotate(18deg); animation: none; }
 @keyframes walker-bob { to { margin-top: -3px; } }
-@keyframes walker-swing { to { transform: rotate(28deg); } }
+@keyframes walker-swing-forward {
+  0%, 100% { transform: rotate(-24deg); }
+  50% { transform: rotate(24deg); }
+}
+@keyframes walker-swing-back {
+  0%, 100% { transform: rotate(24deg); }
+  50% { transform: rotate(-24deg); }
+}
+@keyframes walker-celebrate {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-9px); }
+}
+@keyframes completion-arrive {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes celebration-pop {
+  0% { opacity: 0; transform: scale(.5) rotate(-25deg); }
+  70% { opacity: 1; transform: scale(1.2) rotate(8deg); }
+  100% { transform: scale(1) rotate(0); }
+}
 @media (prefers-reduced-motion: reduce) {
-  .progress-walker, .walker-limb { animation: none; transition: none; }
+  .progress-walker, .walker-limb, .completion-note, .completion-icon { animation: none; transition: none; }
 }
 .status-update { padding: 15px 0; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 12px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
 .message-list { display: grid; align-content: start; gap: 13px; min-height: 100px; max-height: 360px; padding: 20px 0; overflow-y: auto; }
