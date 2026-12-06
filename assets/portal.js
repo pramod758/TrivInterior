@@ -10,6 +10,7 @@ const messageList = document.getElementById("message-list");
 const progressSteps = document.getElementById("progress-steps");
 const progressSummary = document.getElementById("progress-summary");
 const progressWalker = document.getElementById("progress-walker");
+const completionNote = document.getElementById("completion-note");
 const statusOptions = ["Consultation", "Design", "Approval", "Procurement", "Execution", "Completed"];
 let supabase;
 let currentUser;
@@ -95,6 +96,8 @@ function renderProgress(status) {
   });
 
   progressWalker.style.left = `${((currentIndex + 0.5) / statusOptions.length) * 100}%`;
+  progressWalker.classList.toggle("is-celebrating", status === "Completed");
+  completionNote.hidden = status !== "Completed";
   progressSummary.textContent = `Stage ${currentIndex + 1} of ${statusOptions.length}`;
 }
 
