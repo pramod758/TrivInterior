@@ -7,6 +7,9 @@ const authNotice = document.getElementById("auth-notice");
 const portalNotice = document.getElementById("portal-notice");
 const projectList = document.getElementById("project-list");
 const messageList = document.getElementById("message-list");
+const progressSteps = document.getElementById("progress-steps");
+const progressSummary = document.getElementById("progress-summary");
+const progressWalker = document.getElementById("progress-walker");
 const statusOptions = ["Consultation", "Design", "Approval", "Procurement", "Execution", "Completed"];
 let supabase;
 let currentUser;
@@ -64,6 +67,35 @@ function makeStatusSelect(project) {
   label.append(select);
   wrapper.append(label);
   return wrapper;
+}
+
+function renderProgress(status) {
+  const foundIndex = statusOptions.indexOf(status);
+  const currentIndex = foundIndex >= 0 ? foundIndex : 0;
+  progressSteps.replaceChildren();
+  statusOptions.forEach((stage, index) => {
+    const step = document.createElement("li");
+    step.className = "progress-step";
+    if (index < currentIndex) step.classList.add("is-complete");
+    if (index === currentIndex) {
+      step.classList.add("is-current");
+      step.setAttribute("aria-current", "step");
+    }
+
+    const marker = document.createElement("span");
+    marker.className = "progress-marker";
+    marker.setAttribute("aria-hidden", "true");
+    marker.textContent = String(index + 1);
+
+    const label = document.createElement("span");
+    label.className = "progress-label";
+    label.textContent = stage;
+    step.append(marker, label);
+    progressSteps.append(step);
+  });
+
+  progressWalker.style.left = `${((currentIndex + 0.5) / statusOptions.length) * 100}%`;
+  progressSummary.textContent = `Stage ${currentIndex + 1} of ${statusOptions.length}`;
 }
 
 function renderProjects() {
@@ -148,6 +180,7 @@ async function selectProject(projectId) {
   document.getElementById("thread-project-title").textContent = project.title;
   document.getElementById("thread-location").textContent = project.location || "Project updates";
   document.getElementById("thread-status").textContent = project.status;
+  renderProgress(project.status);
   const statusUpdate = document.getElementById("status-update");
   statusUpdate.textContent = project.status_note || `Current stage: ${project.status}.`;
 
