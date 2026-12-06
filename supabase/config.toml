@@ -1,0 +1,4 @@
+project_id = "chxyglpitpnvkzjfiqvp"
+
+[functions.invite-customer]
+verify_jwt = true
