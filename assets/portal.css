@@ -144,6 +144,31 @@ input:focus, select:focus, textarea:focus { border-color: var(--olive); box-shad
 .thread-header .eyebrow { margin-bottom: 6px; }
 .thread-header h2 { margin: 0; font-size: 29px; }
 .status-badge { display: inline-block; padding: 6px 9px; background: #e8ebe4; color: #485440; font-size: 9px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; }
+.project-progress { padding: 20px 0 14px; border-bottom: 1px solid var(--line); }
+.progress-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 17px; }
+.progress-heading .eyebrow { margin-bottom: 5px; }
+.progress-heading h3 { margin: 0; font-family: var(--serif); font-size: 20px; font-weight: 400; }
+.progress-summary { padding-bottom: 2px; color: var(--muted); font-size: 10px; white-space: nowrap; }
+.progress-track { overflow-x: auto; padding: 2px 0 8px; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.progress-track:focus-visible { outline: 2px solid var(--olive); outline-offset: 3px; }
+.progress-route { position: relative; min-width: 520px; padding-top: 32px; }
+.progress-walker { position: absolute; top: -1px; left: 8.333%; z-index: 2; transform: translateX(-50%); font-size: 23px; line-height: 1; white-space: nowrap; animation: walker-bob .45s ease-in-out infinite alternate; transition: left .7s cubic-bezier(.2, .75, .25, 1); }
+.progress-walker::after { position: absolute; top: 24px; left: 50%; width: 1px; height: 8px; transform: translateX(-50%); background: var(--olive); content: ""; }
+.progress-steps { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.progress-step { position: relative; display: grid; justify-items: center; gap: 9px; min-width: 0; text-align: center; }
+.progress-step::before { position: absolute; top: 13px; right: calc(50% + 13px); left: calc(-50% + 13px); height: 1px; background: var(--line); content: ""; }
+.progress-step:first-child::before { display: none; }
+.progress-step.is-complete::before, .progress-step.is-current::before { background: var(--olive); }
+.progress-marker { z-index: 1; display: grid; width: 27px; height: 27px; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--white); color: var(--muted); font-size: 9px; font-weight: 600; }
+.progress-step.is-complete .progress-marker, .progress-step.is-current .progress-marker { border-color: var(--olive); background: var(--olive); color: var(--white); }
+.progress-step.is-current .progress-marker { box-shadow: 0 0 0 4px rgb(101 112 91 / 12%); }
+.progress-label { max-width: 100%; color: var(--muted); font-size: 9px; line-height: 1.35; overflow-wrap: anywhere; }
+.progress-step.is-current .progress-label { color: var(--ink); font-weight: 600; }
+.progress-hint { display: none; margin: 6px 0 0; color: var(--muted); font-size: 9px; }
+@keyframes walker-bob { to { transform: translate(-50%, -2px); } }
+@media (prefers-reduced-motion: reduce) {
+  .progress-walker { animation: none; transition: none; }
+}
 .status-update { padding: 15px 0; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 12px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
 .message-list { display: grid; align-content: start; gap: 13px; min-height: 100px; max-height: 360px; padding: 20px 0; overflow-y: auto; }
 .message { width: min(90%, 500px); padding: 12px 14px; background: var(--paper); }
@@ -167,6 +192,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--olive); box-shad
   .project-column { border-right: 0; border-bottom: 1px solid var(--line); }
   .project-list { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
   .thread-column { min-height: 360px; }
+  .progress-hint { display: block; }
   .footer { padding-inline: 22px; }
 }
 @media (max-width: 480px) {
