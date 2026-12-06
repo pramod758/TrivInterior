@@ -283,6 +283,45 @@ document.getElementById("reset-password").addEventListener("click", async () => 
     : "If that account exists, a password reset email has been sent.");
 });
 
+document.getElementById("invite-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  showNotice(portalNotice, "");
+  const form = event.currentTarget;
+  const email = document.getElementById("invite-email").value.trim();
+  const fullName = document.getElementById("invite-name").value.trim();
+  const submitButton = form.querySelector('button[type="submit"]');
+  submitButton.disabled = true;
+
+  let result;
+  try {
+    result = await supabase.functions.invoke("invite-customer", {
+      body: { email, fullName }
+    });
+  } catch (error) {
+    submitButton.disabled = false;
+    const detail = error instanceof Error ? error.message : "Unexpected request error.";
+    showNotice(portalNotice, `Could not send the invitation: ${detail}`);
+    return;
+  }
+  submitButton.disabled = false;
+
+  if (result.error) {
+    showNotice(portalNotice, `Could not send the invitation: ${result.error.message}`);
+    return;
+  }
+  if (!result.data || result.data.success !== true) {
+    const detail = result.data && typeof result.data.error === "string"
+      ? result.data.error
+      : "The invitation service returned an unexpected response.";
+    showNotice(portalNotice, `Could not send the invitation: ${detail}`);
+    return;
+  }
+
+  form.reset();
+  showNotice(portalNotice, `Invitation sent to ${email}.`);
+  await loadCustomers();
+});
+
 document.getElementById("project-form").addEventListener("submit", async (event) => {
   event.preventDefault();
   showNotice(portalNotice, "");
