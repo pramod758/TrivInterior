@@ -142,6 +142,7 @@
                   <span class="progress-walker" id="progress-walker" aria-hidden="true">
                     <svg class="walker-icon" viewBox="0 0 32 42" focusable="false">
                       <circle class="walker-head" cx="16" cy="5" r="4"></circle>
+                      <path class="walker-face" d="m19 5 3 1.5-3 1.5"></path>
                       <path class="walker-body" d="M16 10v12"></path>
                       <path class="walker-limb walker-arm walker-arm-back" d="M16 13 9 20"></path>
                       <path class="walker-limb walker-arm walker-arm-front" d="M16 13 23 19"></path>
@@ -154,6 +155,13 @@
               </div>
               <p class="progress-hint">Scroll or swipe to see every stage</p>
             </section>
+            <div class="completion-note" id="completion-note" role="status" hidden>
+              <span class="completion-icon" aria-hidden="true">🎉</span>
+              <div>
+                <p class="eyebrow">Project complete</p>
+                <p class="completion-message">Your new space is ready. We hope you love it!</p>
+              </div>
+            </div>
             <div class="status-update" id="status-update"></div>
             <div class="message-list" id="message-list" aria-live="polite"></div>
             <form id="message-form" class="message-form">
