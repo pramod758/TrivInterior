@@ -151,9 +151,16 @@ input:focus, select:focus, textarea:focus { border-color: var(--olive); box-shad
 .progress-summary { padding-bottom: 2px; color: var(--muted); font-size: 10px; white-space: nowrap; }
 .progress-track { overflow-x: auto; padding: 2px 0 8px; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
 .progress-track:focus-visible { outline: 2px solid var(--olive); outline-offset: 3px; }
-.progress-route { position: relative; min-width: 520px; padding-top: 32px; }
-.progress-walker { position: absolute; top: -1px; left: 8.333%; z-index: 2; transform: translateX(-50%); font-size: 23px; line-height: 1; white-space: nowrap; animation: walker-bob .45s ease-in-out infinite alternate; transition: left .7s cubic-bezier(.2, .75, .25, 1); }
-.progress-walker::after { position: absolute; top: 24px; left: 50%; width: 1px; height: 8px; transform: translateX(-50%); background: var(--olive); content: ""; }
+.progress-route { position: relative; min-width: 520px; padding-top: 44px; }
+.progress-walker { position: absolute; top: -4px; left: 8.333%; z-index: 2; display: grid; width: 32px; justify-items: center; transform: translateX(-50%); color: var(--olive); animation: walker-bob .35s ease-in-out infinite alternate; transition: left .7s cubic-bezier(.2, .75, .25, 1); }
+.progress-walker::after { position: absolute; top: 38px; left: 50%; width: 1px; height: 10px; transform: translateX(-50%); background: var(--olive); content: ""; }
+.walker-icon { display: block; width: 28px; height: 42px; overflow: visible; }
+.walker-head { fill: currentColor; }
+.walker-body, .walker-limb { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.walker-limb { transform-box: view-box; animation: walker-swing .42s ease-in-out infinite alternate; }
+.walker-arm { transform-origin: 16px 13px; }
+.walker-leg { transform-origin: 16px 22px; }
+.walker-arm-back, .walker-leg-back { animation-delay: -.21s; }
 .progress-steps { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
 .progress-step { position: relative; display: grid; justify-items: center; gap: 9px; min-width: 0; text-align: center; }
 .progress-step::before { position: absolute; top: 13px; right: calc(50% + 13px); left: calc(-50% + 13px); height: 1px; background: var(--line); content: ""; }
@@ -165,9 +172,10 @@ input:focus, select:focus, textarea:focus { border-color: var(--olive); box-shad
 .progress-label { max-width: 100%; color: var(--muted); font-size: 9px; line-height: 1.35; overflow-wrap: anywhere; }
 .progress-step.is-current .progress-label { color: var(--ink); font-weight: 600; }
 .progress-hint { display: none; margin: 6px 0 0; color: var(--muted); font-size: 9px; }
-@keyframes walker-bob { to { transform: translate(-50%, -2px); } }
+@keyframes walker-bob { to { margin-top: -3px; } }
+@keyframes walker-swing { to { transform: rotate(28deg); } }
 @media (prefers-reduced-motion: reduce) {
-  .progress-walker { animation: none; transition: none; }
+  .progress-walker, .walker-limb { animation: none; transition: none; }
 }
 .status-update { padding: 15px 0; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 12px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
 .message-list { display: grid; align-content: start; gap: 13px; min-height: 100px; max-height: 360px; padding: 20px 0; overflow-y: auto; }
