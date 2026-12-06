@@ -139,7 +139,16 @@
               </div>
               <div class="progress-track" role="region" aria-label="Project progress stages; scroll horizontally to view all stages" tabindex="0">
                 <div class="progress-route">
-                  <span class="progress-walker" id="progress-walker" aria-hidden="true">🚶‍♂️</span>
+                  <span class="progress-walker" id="progress-walker" aria-hidden="true">
+                    <svg class="walker-icon" viewBox="0 0 32 42" focusable="false">
+                      <circle class="walker-head" cx="16" cy="5" r="4"></circle>
+                      <path class="walker-body" d="M16 10v12"></path>
+                      <path class="walker-limb walker-arm walker-arm-back" d="M16 13 9 20"></path>
+                      <path class="walker-limb walker-arm walker-arm-front" d="M16 13 23 19"></path>
+                      <path class="walker-limb walker-leg walker-leg-back" d="M16 22 9 30 7 37"></path>
+                      <path class="walker-limb walker-leg walker-leg-front" d="M16 22 23 30 25 37"></path>
+                    </svg>
+                  </span>
                   <ol class="progress-steps" id="progress-steps"></ol>
                 </div>
               </div>
