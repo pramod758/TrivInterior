@@ -129,6 +129,22 @@
               </div>
               <span class="status-badge" id="thread-status"></span>
             </div>
+            <section class="project-progress" aria-labelledby="progress-heading">
+              <div class="progress-heading">
+                <div>
+                  <p class="eyebrow">Project journey</p>
+                  <h3 id="progress-heading">Progress stages</h3>
+                </div>
+                <span class="progress-summary" id="progress-summary" aria-live="polite"></span>
+              </div>
+              <div class="progress-track" role="region" aria-label="Project progress stages; scroll horizontally to view all stages" tabindex="0">
+                <div class="progress-route">
+                  <span class="progress-walker" id="progress-walker" aria-hidden="true">🚶‍♂️</span>
+                  <ol class="progress-steps" id="progress-steps"></ol>
+                </div>
+              </div>
+              <p class="progress-hint">Scroll or swipe to see every stage</p>
+            </section>
             <div class="status-update" id="status-update"></div>
             <div class="message-list" id="message-list" aria-live="polite"></div>
             <form id="message-form" class="message-form">
