@@ -68,22 +68,41 @@
       <section class="admin-create" id="admin-create" hidden aria-labelledby="create-title">
         <div>
           <p class="eyebrow">Staff workspace</p>
-          <h2 id="create-title">Add a project</h2>
+          <h2 id="create-title">Customers &amp; projects</h2>
         </div>
-        <form id="project-form" class="project-form">
-          <label>Customer
-            <select id="customer-select" required>
-              <option value="">Choose a customer</option>
-            </select>
-          </label>
-          <label>Project name
-            <input id="project-title" maxlength="120" required>
-          </label>
-          <label>Location
-            <input id="project-location" maxlength="120">
-          </label>
-          <button class="button button-primary" type="submit">Create project</button>
-        </form>
+        <div class="admin-grid">
+          <section class="admin-panel" aria-labelledby="invite-title">
+            <h3 id="invite-title">Invite a customer</h3>
+            <form id="invite-form" class="invite-form">
+              <label>Customer email
+                <input id="invite-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+              </label>
+              <label>Name (optional)
+                <input id="invite-name" name="fullName" autocomplete="name" maxlength="120">
+              </label>
+              <button class="button button-primary" type="submit">Send invitation</button>
+            </form>
+            <p class="admin-help">We’ll email them a secure link to set their password.</p>
+          </section>
+
+          <section class="admin-panel" aria-labelledby="project-title-heading">
+            <h3 id="project-title-heading">Add a project</h3>
+            <form id="project-form" class="project-form">
+              <label>Customer
+                <select id="customer-select" required>
+                  <option value="">Choose a customer</option>
+                </select>
+              </label>
+              <label>Project name
+                <input id="project-title" maxlength="120" required>
+              </label>
+              <label>Location
+                <input id="project-location" maxlength="120">
+              </label>
+              <button class="button button-primary" type="submit">Create project</button>
+            </form>
+          </section>
+        </div>
       </section>
 
       <div class="workspace">
